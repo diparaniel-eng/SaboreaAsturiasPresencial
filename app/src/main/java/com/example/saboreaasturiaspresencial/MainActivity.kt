@@ -24,7 +24,7 @@ class MainActivity : ComponentActivity() {
             SaboreaAsturiasPresencialTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     RecetasListRoute(modifier = Modifier.padding(innerPadding))
-                    Log.d("MiApli","ON CREATE")
+
                 }
             }
         }

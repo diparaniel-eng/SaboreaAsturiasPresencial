@@ -1,10 +1,14 @@
 package com.example.saboreaasturiaspresencial.data
 
+import com.example.saboreaasturiaspresencial.data.remote.TheMealDbApi
 import com.example.saboreaasturiaspresencial.models.RecetaModel
+import com.example.saboreaasturiaspresencial.models.toRecetaModelList
 
-class RecetasRepository {
-    suspend fun getRecetas():List<RecetaModel>{
-        return mockRecetaList
+class RecetasRepository (
+    private val theMealDbApi: TheMealDbApi
+){
+    suspend fun getRecetasEspanolas():List<RecetaModel>{
+        return theMealDbApi.getRecetasEspanolas().toRecetaModelList()
     }
 
 }

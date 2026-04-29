@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.saboreaasturiaspresencial.data.RecetasRepository
+import com.example.saboreaasturiaspresencial.data.remote.RetrofitClient
 import com.example.saboreaasturiaspresencial.models.RecetaModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -32,7 +33,7 @@ class RecetasListViewModel (
                 // simular que me conecto a una Bd para traer recetas
                 delay(2000L)
 
-                val recetas:List<RecetaModel> = repository.getRecetas()
+                val recetas:List<RecetaModel> = repository.getRecetasEspanolas()
                 RecetasUiState.Success(recetas)
             }catch(e: Exception) {
                 RecetasUiState.Error(
@@ -71,7 +72,7 @@ class RecetasListViewModel (
     companion object{
         var factory : ViewModelProvider.Factory= viewModelFactory {
             initializer {
-                RecetasListViewModel(RecetasRepository())
+                RecetasListViewModel(RecetasRepository(RetrofitClient().recetaApi))
             }
         }
     }
