@@ -1,4 +1,4 @@
-package com.example.saboreaasturiaspresencial.recetaslist
+package com.example.saboreaasturiaspresencial.presentation.home
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -15,10 +15,6 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
@@ -29,11 +25,16 @@ import com.example.saboreaasturiaspresencial.data.mockRecetaList
 import com.example.saboreaasturiaspresencial.models.RecetaModel
 
 @Composable
-fun RecetaCard (modifier: Modifier = Modifier, recetaModel: RecetaModel,
+fun RecetaCard (modifier: Modifier = Modifier,
+                recetaModel: RecetaModel,
+                onRecetaClick:(Int)->Unit,
                 esFavorita:Boolean,
                 onFavoritaClick:()->Unit){
     Card(
-        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
+        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
+        onClick = {
+            onRecetaClick(recetaModel.id)
+        }
     ){
 
         Box(modifier=Modifier.fillMaxSize()){
@@ -69,5 +70,6 @@ fun RecetaCard (modifier: Modifier = Modifier, recetaModel: RecetaModel,
 fun RecetaCardPreview(){
     RecetaCard(recetaModel=mockRecetaList.first(),
         esFavorita=false,
-        onFavoritaClick = {})
+        onFavoritaClick = {},
+        onRecetaClick = {})
 }

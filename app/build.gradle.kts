@@ -66,6 +66,8 @@ dependencies {
     // MOSHI
     implementation("com.squareup.moshi:moshi-kotlin:1.15.2")
 
+    // NAVIGATION COMPOSE
+    implementation("androidx.navigation:navigation-compose:2.9.8")
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)

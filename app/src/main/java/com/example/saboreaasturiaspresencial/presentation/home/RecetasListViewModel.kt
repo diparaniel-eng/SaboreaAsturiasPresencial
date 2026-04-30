@@ -1,4 +1,4 @@
-package com.example.saboreaasturiaspresencial.recetaslist
+package com.example.saboreaasturiaspresencial.presentation.home
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
