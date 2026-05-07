@@ -9,8 +9,11 @@ import androidx.compose.ui.modifier.ModifierLocalConsumer
 
 
 @Composable
-fun RecetaDetailsScreen() {
+fun RecetaDetailsScreen(
+    recetaId:Int,
+    onBack: () -> Unit
+) {
     Box(modifier= Modifier.fillMaxSize()){
-        Text(text="Pantalla detalle")
+        Text(text="Pantalla detalle - $recetaId")
     }
 }

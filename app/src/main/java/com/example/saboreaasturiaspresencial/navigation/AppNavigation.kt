@@ -1,47 +1,85 @@
 package com.example.saboreaasturiaspresencial.navigation
 
+import android.R.attr.type
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.navigation.NavDestination.Companion.hierarchy
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import com.example.saboreaasturiaspresencial.presentation.details.RecetaDetailsScreen
 import com.example.saboreaasturiaspresencial.presentation.home.RecetasListRoute
 
 @Composable
-fun AppNavigation(){
-    val navController= rememberNavController()
+fun AppNavigation() {
+    val navController = rememberNavController()
 
-    Scaffold(modifier = Modifier.fillMaxSize(),
-        bottomBar ={}
+    val navBackStackEntry by navController.currentBackStackEntryAsState()
+
+    val currentDestination = navBackStackEntry?.destination
+
+
+    val showBottomBar = currentDestination?.hierarchy?.any { destination ->
+        destination.route in bottomBarDestination
+    } ?: false
+
+
+
+    Scaffold(
+        modifier = Modifier.fillMaxSize(),
+        bottomBar = {
+            if (showBottomBar) {
+                MainBottomBar(
+                    navController = navController
+                )
+            }
+        }
 
     ) { innerPadding ->
         NavHost(
-            navController=navController,
+            navController = navController,
             startDestination = AppDestination.HomeScreen.route,
-            modifier=Modifier.padding(innerPadding)
-        ){
-            composable(route= AppDestination.HomeScreen.route){
+            modifier = Modifier.padding(innerPadding)
+        ) {
+            composable(route = AppDestination.HomeScreen.route) {
                 RecetasListRoute(
-                    onRecetaClick = {
-                        recetaId->navController.navigate(AppDestination.DetailsScreen.route)
+                    onRecetaClick = { recetaId ->
+                        navController.navigate(AppDestination.DetailsScreen.creaateRoute(recetaId))
                     }
                 )
             }
 
-            composable (route= AppDestination.DetailsScreen.route){
-                RecetaDetailsScreen()
+            composable(
+                route = AppDestination.DetailsScreen.route,
+                arguments = listOf(
+                    navArgument(name = "recetaId") {
+                        type = NavType.IntType
+                    }
+                )
+            ) { navBackStackEntry ->
+                val recetaId = navBackStackEntry.arguments?.getInt("recetaId") ?: 0
+
+                RecetaDetailsScreen(
+                    recetaId=recetaId,
+                    onBack={
+                        navController.popBackStack()
+                    }
+                )
             }
 
-            composable (route= AppDestination.FavoriteScreen.route){
+            composable(route = AppDestination.FavoriteScreen.route) {
 
             }
 
-            composable (route= AppDestination.TodayScreen.route){
-                RecetaDetailsScreen()
+            composable(route = AppDestination.TodayScreen.route) {
+
             }
         }
 

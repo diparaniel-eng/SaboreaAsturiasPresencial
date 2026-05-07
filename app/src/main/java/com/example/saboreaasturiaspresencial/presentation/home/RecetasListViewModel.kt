@@ -5,7 +5,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
-import com.example.saboreaasturiaspresencial.data.RecetasRepository
+import com.example.saboreaasturiaspresencial.data.RecetasRepositoryImpl
 import com.example.saboreaasturiaspresencial.data.remote.RetrofitClient
 import com.example.saboreaasturiaspresencial.models.RecetaModel
 import kotlinx.coroutines.delay
@@ -16,7 +16,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 class RecetasListViewModel (
-    private val repository: RecetasRepository
+    private val repository: RecetasRepositoryImpl
 ) : ViewModel() {
     private val _uiState = MutableStateFlow<RecetasUiState>(RecetasUiState.Loading)
     val uiState: StateFlow<RecetasUiState> = _uiState.asStateFlow()
@@ -72,7 +72,7 @@ class RecetasListViewModel (
     companion object{
         var factory : ViewModelProvider.Factory= viewModelFactory {
             initializer {
-                RecetasListViewModel(RecetasRepository(RetrofitClient().recetaApi))
+                RecetasListViewModel(RecetasRepositoryImpl(RetrofitClient().recetaApi))
             }
         }
     }
