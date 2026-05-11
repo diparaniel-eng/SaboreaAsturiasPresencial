@@ -1,6 +1,10 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+
+    id("com.google.devtools.ksp")
+    id("com.google.dagger.hilt.android")
+
 }
 
 android {
@@ -68,6 +72,13 @@ dependencies {
 
     // NAVIGATION COMPOSE
     implementation("androidx.navigation:navigation-compose:2.9.8")
+
+    // HILT
+    implementation("com.google.dagger:hilt-android:2.59.2")
+    ksp("com.google.dagger:hilt-android-compiler:2.59.2")
+
+    implementation("androidx.hilt:hilt-lifecycle-viewmodel-compose:1.3.0")
+
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)

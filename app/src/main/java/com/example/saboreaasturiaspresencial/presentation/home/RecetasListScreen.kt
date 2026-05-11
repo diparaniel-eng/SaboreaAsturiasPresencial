@@ -22,6 +22,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.saboreaasturiaspresencial.R
 import com.example.saboreaasturiaspresencial.models.RecetaModel
@@ -137,9 +138,7 @@ fun ErrorContent(
 fun RecetasListRoute(
     onRecetaClick: (Int) -> Unit,
     modifier: Modifier = Modifier,
-    viewModel: RecetasListViewModel = viewModel(
-        factory = RecetasListViewModel.factory
-    )
+    viewModel: RecetasListViewModel = hiltViewModel()
 
 ) {
     val uiState by viewModel.uiState.collectAsState()

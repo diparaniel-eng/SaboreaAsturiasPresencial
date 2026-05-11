@@ -3,8 +3,10 @@ package com.example.saboreaasturiaspresencial.data
 import com.example.saboreaasturiaspresencial.data.remote.TheMealDbApi
 import com.example.saboreaasturiaspresencial.models.RecetaModel
 import com.example.saboreaasturiaspresencial.models.toRecetaModelList
+import javax.inject.Inject
 
-class RecetasRepositoryImpl(
+
+class RecetasRepositoryImpl @Inject constructor(
     private val theMealDbApi: TheMealDbApi
 ) : RecetasRepository {
 
