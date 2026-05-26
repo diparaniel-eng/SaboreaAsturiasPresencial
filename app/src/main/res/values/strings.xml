@@ -6,4 +6,7 @@
     <string name="bottom_home">Inicio</string>
     <string name="bottom_favorites">Favoritas</string>
     <string name="bottom_today">Para hoy</string>
+
+    <!-- Pantalla de Favoritas -->
+    <string name="favoritas_vacio">Aún no has marcado ninguna receta como favorita.</string>
 </resources>

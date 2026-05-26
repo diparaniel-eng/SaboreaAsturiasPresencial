@@ -23,7 +23,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
-import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.saboreaasturiaspresencial.R
 import com.example.saboreaasturiaspresencial.models.RecetaModel
 
@@ -145,7 +144,7 @@ fun RecetasListRoute(
     RecetasListScreen(
         modifier = modifier,
         uiState = uiState,
-        onFavoritaClick = { recetaId -> viewModel.onFavoritaClicK(recetaId) },
+        onFavoritaClick = { recetaId -> viewModel.onFavoritaClick(recetaId) },
         onRetryClick = {
             viewModel.loadRecetas()
         },

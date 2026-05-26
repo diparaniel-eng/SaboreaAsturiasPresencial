@@ -1,88 +1,80 @@
 package com.example.saboreaasturiaspresencial.presentation.home
 
-
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
-import androidx.lifecycle.viewmodel.initializer
-import androidx.lifecycle.viewmodel.viewModelFactory
-import com.example.saboreaasturiaspresencial.data.RecetasRepositoryImpl
+import com.example.saboreaasturiaspresencial.data.RecetasRepository
 import com.example.saboreaasturiaspresencial.models.RecetaModel
 import dagger.hilt.android.lifecycle.HiltViewModel
-
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 
 @HiltViewModel
-class RecetasListViewModel @Inject constructor (
-    private val repository: RecetasRepositoryImpl
+class RecetasListViewModel @Inject constructor(
+    private val repository: RecetasRepository
 ) : ViewModel() {
-    private val _uiState = MutableStateFlow<RecetasUiState>(RecetasUiState.Loading)
-    val uiState: StateFlow<RecetasUiState> = _uiState.asStateFlow()
 
-    init{
+    private val _loadState = MutableStateFlow<LoadState>(LoadState.Loading)
+
+    val uiState: StateFlow<RecetasUiState> = combine(
+        repository.recetas,
+        _loadState.asStateFlow()
+    ) { recetas, loadState ->
+        when (loadState) {
+            LoadState.Loading -> RecetasUiState.Loading
+            is LoadState.Error -> RecetasUiState.Error(loadState.message)
+            LoadState.Ready -> RecetasUiState.Success(recetas)
+        }
+    }.stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.WhileSubscribed(5_000L),
+        initialValue = RecetasUiState.Loading
+    )
+
+    init {
         loadRecetas()
     }
 
-
-    fun loadRecetas(){
-        viewModelScope.launch{
-            _uiState.value = RecetasUiState.Loading
-            _uiState.value=try{
-                // simular que me conecto a una Bd para traer recetas
-                delay(2000L)
-
-                val recetas:List<RecetaModel> = repository.getRecetasEspanolas()
-                RecetasUiState.Success(recetas)
-            }catch(e: Exception) {
-                RecetasUiState.Error(
+    fun loadRecetas() {
+        viewModelScope.launch {
+            _loadState.value = LoadState.Loading
+            try {
+                // Simular pequeña espera de red
+                delay(1500L)
+                repository.cargarRecetasEspanolas()
+                _loadState.value = LoadState.Ready
+            } catch (e: Exception) {
+                _loadState.value = LoadState.Error(
                     e.message ?: "Ha ocurrido un error al cargar las recetas"
                 )
             }
         }
     }
 
-
-
-    fun onFavoritaClicK(
-        recetaId:Int
-    ){
-        _uiState.update { currentState ->
-            if(currentState is RecetasUiState.Success){
-                currentState.copy(
-                    recetaList = currentState.recetaList.map{ receta ->
-                        if(receta.id == recetaId){
-                            receta.copy(esFavorita= !receta.esFavorita)
-                        }else{
-                            receta
-                        }
-
-                    }
-                )
-            }else{
-                currentState
-            }
-
-        }
+    fun onFavoritaClick(recetaId: Int) {
+        repository.toggleFavorita(recetaId)
     }
-
 }
 
 
+// Estado interno de carga (separado del estado de UI)
+private sealed interface LoadState {
+    data object Loading : LoadState
+    data object Ready : LoadState
+    data class Error(val message: String) : LoadState
+}
 
 
-
-// UI State
+// UI State para la pantalla de lista
 sealed interface RecetasUiState {
     data object Loading : RecetasUiState
     data class Success(val recetaList: List<RecetaModel>) : RecetasUiState
     data class Error(val message: String) : RecetasUiState
 }
-
-
